@@ -27,10 +27,6 @@ export default function Dashboard() {
   const budget = sum(roleKeys.map((k) => plannedHours[k] * roles[k].rate))
   const hoursByRole = Object.fromEntries(roleKeys.map((k) => [k, sum(members.map((m) => m.hours[k] ?? 0))]))
   const spent = sum(roleKeys.map((k) => hoursByRole[k] * roles[k].rate))
-  const done = periods.filter((p) => p.ev != null)
-  const last = done[done.length - 1]
-  const cpi = last ? last.ev / last.ac : null
-  const spi = last ? last.ev / last.pv : null
   const next = milestones.find((m) => m.progress < 100)
 
   const effort = members.map((m) => ({
@@ -39,7 +35,6 @@ export default function Dashboard() {
     ore: sum(Object.values(m.hours)),
   }))
   const perRole = roleKeys.map((k) => ({ ruolo: roles[k].label, Pianificate: plannedHours[k], Consuntivate: hoursByRole[k] }))
-  const index = (v, good) => (v == null ? 'text-(--txt-gray)' : v >= good ? 'text-(--green-color)' : 'text-(--red-color)')
 
   return (
     <div className="space-y-6">
@@ -63,22 +58,18 @@ export default function Dashboard() {
         </ol>
       </section>
 
-      <dl className="grid grid-cols-2 gap-px bg-(--deco-color) lg:grid-cols-4">
+      <dl className="grid grid-cols-1 gap-px bg-(--deco-color) sm:grid-cols-3">
         {[
           ['Budget preventivato', eur(budget)],
           ['Speso finora', `${eur(spent)} (${Math.round((spent / budget) * 100)}%)`],
           ['Residuo', eur(budget - spent)],
-          ['CPI / SPI', cpi ? `${cpi.toFixed(2)} / ${spi.toFixed(2)}` : '-', index(Math.min(cpi ?? 0, spi ?? 0), 1)],
-        ].map(([t, v, c]) => (
+        ].map(([t, v]) => (
           <div key={t} className="bg-white p-5">
             <dt className="text-sm text-(--txt-gray)">{t}</dt>
-            <dd className={`mt-1 text-2xl font-bold ${c}`}>{v}</dd>
+            <dd className="mt-1 text-2xl font-bold">{v}</dd>
           </div>
         ))}
       </dl>
-      <p className="-mt-3 text-sm text-(--txt-gray)">
-        CPI = valore conseguito / costo reale; SPI = valore conseguito / valore pianificato. Sopra 1 si è in linea o in vantaggio.
-      </p>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Panel title="Rendicontazione ore personali" minWidth={460} note={`Ore consuntivate. Target finale ${hourBounds.min} – ${hourBounds.max}.`}>
@@ -100,7 +91,7 @@ export default function Dashboard() {
           </ResponsiveContainer>
         </Panel>
 
-        <Panel title="Consumo del budget" note="Valori cumulativi per periodo.">
+        <Panel title="Consumo del budget" note="Valori cumulativi per periodo (pianificato vs speso).">
           <ResponsiveContainer>
             <LineChart data={periods} margin={{ top: 8, right: 12, bottom: 0, left: 12 }}>
               <CartesianGrid vertical={false} stroke="#D3D9DF" />
@@ -108,8 +99,7 @@ export default function Dashboard() {
               <YAxis width={36} tickFormatter={(v) => `${v / 1000}k`} />
               <Tooltip formatter={(v) => eur(v)} />
               <Legend />
-              <Line dataKey="pv" name="Pianificato" stroke="#81878F" strokeDasharray="5 4" dot={false} strokeWidth={2} />
-              <Line dataKey="ev" name="Conseguito" stroke="#1F7A6D" strokeWidth={3} />
+              <Line dataKey="pv" name="Pianificato" stroke="#1F7A6D" strokeDasharray="5 4" dot={false} strokeWidth={2} />
               <Line dataKey="ac" name="Speso" stroke="#9B0014" strokeWidth={3} />
             </LineChart>
           </ResponsiveContainer>
