@@ -4,25 +4,25 @@
 */
 export const members = [
   { name: 'Corrado Bacco', matr:'2148615', github: 'mrobotcb30', currentRole: 'Verificatore',
-    hours: { responsabile: 3, amministratore: 0, analista: 12, progettista: 0, programmatore: 0, verificatore: 0 } },
+    hours: { responsabile: 2, amministratore: 0, analista: 8, progettista: 0, programmatore: 0, verificatore: 0 } },
 
   { name: 'Gianluca Bacco', matr:'2111937', github: 'GianlucaBacco', currentRole: 'Analista',
-    hours: { responsabile: 2, amministratore: 0, analista: 2, progettista: 0, programmatore: 0, verificatore: 0 } },
+    hours: { responsabile: 1, amministratore: 0, analista: 0, progettista: 0, programmatore: 0, verificatore: 0 } },
 
   { name: 'Gianluca Brotto', matr:'2148626', github: 'Gianluca-Br', currentRole: 'Responsabile',
-    hours: { responsabile: 0, amministratore: 0, analista: 13, progettista: 0, programmatore: 0, verificatore: 4 } },
+    hours: { responsabile: 0, amministratore: 0, analista: 9, progettista: 0, programmatore: 0, verificatore: 2 } },
 
   { name: 'Matteo De Col', matr:'2148619', github: 'vSmatt', currentRole: 'Analista',
-    hours: { responsabile: 0, amministratore: 0, analista: 2, progettista: 0, programmatore: 0, verificatore: 4 } },
+    hours: { responsabile: 0, amministratore: 0, analista: 0, progettista: 0, programmatore: 0, verificatore: 3 } },
 
   { name: 'Filippo De Guio', matr:'2113177', github: 'degghi24', currentRole: 'Analista',
-    hours: { responsabile: 0, amministratore: 0, analista: 3, progettista: 0, programmatore: 0, verificatore: 3 } },
+    hours: { responsabile: 0, amministratore: 0, analista: 2, progettista: 0, programmatore: 0, verificatore: 3 } },
 
   { name: 'Samuele Gobbi', matr:'2148004', github: 'Smoker1210', currentRole: 'Analista',
-    hours: { responsabile: 0, amministratore: 4, analista: 0, progettista: 0, programmatore: 0, verificatore: 3 } },
+    hours: { responsabile: 0, amministratore: 4, analista: 0, progettista: 0, programmatore: 0, verificatore: 1 } },
 
   { name: 'Thomas Morettin', matr:'2111001', github: 'thomasmorettin', currentRole: 'Verificatore',
-    hours: { responsabile: 0, amministratore: 6, analista: 12, progettista: 0, programmatore: 0, verificatore: 0 } },
+    hours: { responsabile: 0, amministratore: 5, analista: 8, progettista: 0, programmatore: 0, verificatore: 0 } },
 ]
 
 /*
@@ -52,9 +52,9 @@ export const hourBounds = { min: 80, max: 95 }    // Ore produttive per persona:
 
 // Valori cumulativi in euro: PV = pianificato, AC = speso
 export const periods = [
-  { label: 'S1', pv: 445, ac: 490 },
-  { label: 'S2', pv: 1375, ac: 1660 },
-  { label: 'S3', pv: 2305, ac: null },
+  { label: 'S1', pv: 355, ac: 255 },
+  { label: 'S2', pv: 1135, ac: 1080 },
+  { label: 'S3', pv: 2045, ac: null },
   { label: 'S4', pv: 3561, ac: null },
   { label: 'S5', pv: 4190, ac: null },
   { label: 'S6', pv: 4819, ac: null },
