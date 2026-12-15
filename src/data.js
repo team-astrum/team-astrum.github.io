@@ -3,7 +3,7 @@
     Ore consuntivate per persona (con totale ore per ruolo)
 */
 export const members = [
-  { name: 'Corrado Bacco', matr:'2148615', github: 'mrobotcb30', currentRole: 'Progettista',
+  { name: 'Corrado Bacco', matr:'2148615', github: 'mrobotcb30', currentRole: 'Verificatore',
     hours: { responsabile: 2, amministratore: 0, analista: 8, progettista: 0, programmatore: 0, verificatore: 5 } },
 
   { name: 'Gianluca Bacco', matr:'2111937', github: 'GianlucaBacco', currentRole: 'Analista',
